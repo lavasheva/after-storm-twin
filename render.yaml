@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: after-storm-twin
+    runtime: python
+    plan: free
+    buildCommand: python -m py_compile server.py
+    startCommand: python server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: TWIN_HOST
+        value: 0.0.0.0
+      - key: TWIN_TOKEN
+        generateValue: true
